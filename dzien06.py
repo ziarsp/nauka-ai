@@ -12,7 +12,7 @@ def konwersja_proc(umowy,polaczenia):
         return 0
       else:
         return umowy/polaczenia*100
-
+ 
 kampanie = [
     {"nazwa": "Kampania lotna", "polaczenia": 200, "umowy": 15},
     {"nazwa": "Kampania stacjonarna", "polaczenia": 100, "umowy": 5},
