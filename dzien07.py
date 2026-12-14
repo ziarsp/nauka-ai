@@ -15,6 +15,14 @@ def konwersja_proc(umowy,polaczenia):
       else:
         return umowy/polaczenia*100
 
+def ocena_tekst(ocena):
+     if ocena >=10:
+        return "Świetna Kampania"
+     elif ocena >=5:
+        return "Kampania OK"
+     else:
+        return "Kampania Słaba"      
+
 
 kampanie =[]
 
@@ -42,9 +50,9 @@ for k in kampanie:
 
 print(f"Najlepsza kampania: {najlepsza_nazwa} z konwersją {najlepsza_konw:.1f}%")
 
-with open ("raport.csv", "w", encoding="utf-8") as f:
-     pisarz = csv.DictWriter(f, fieldnames=["nazwa","konwersja"])
+with open ("raport.csv", "w", encoding="utf-8",newline="") as f:
+     pisarz = csv.DictWriter(f, fieldnames=["nazwa","konwersja", "ocena_tekst"])
      pisarz.writeheader()
      for k in kampanie: 
           know = konwersja_proc(k["umowy"], k["polaczenia"])
-          pisarz.writerow({"nazwa": k["nazwa"], "konwersja": round(know,1)}) 
+          pisarz.writerow({"nazwa": k["nazwa"], "konwersja": round(know,1), "ocena_tekst": ocena_tekst(know)}) 
