@@ -41,3 +41,10 @@ for k in kampanie:
     print(f"{k['nazwa']}: Konwersja: {konwersja:.1f}% - Ocena: {ocena(konwersja)}")
 
 print(f"Najlepsza kampania: {najlepsza_nazwa} z konwersją {najlepsza_konw:.1f}%")
+
+with open ("raport.csv", "w", encoding="utf-8") as f:
+     pisarz = csv.DictWriter(f, fieldnames=["nazwa","konwersja"])
+     pisarz.writeheader()
+     for k in kampanie: 
+          know = konwersja_proc(k["umowy"], k["polaczenia"])
+          pisarz.writerow({"nazwa": k["nazwa"], "konwersja": round(know,1)}) 
